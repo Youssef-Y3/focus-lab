@@ -102,7 +102,7 @@
       lfo.frequency.value = 0.18;
       const lfoGain = this.ctx.createGain();
       lfoGain.gain.value = 320;
-      lfo.connect(filter.frequency);
+            lfo.connect(lfoGain);       lfoGain.connect(filter.frequency);
       lfo.start();
 
       noise.connect(filter);
@@ -126,8 +126,16 @@
       osc2.type = "sine";
       osc2.frequency.value = 236; // 40Hz beat for Gamma cognitive focus
 
-      osc1.connect(g);
-      osc2.connect(g);
+      if (this.ctx.createStereoPanner) {
+        const pL = this.ctx.createStereoPanner(); pL.pan.value = -1;
+        const pR = this.ctx.createStereoPanner(); pR.pan.value = 1;
+        osc1.connect(pL); osc2.connect(pR);
+        pL.connect(g); pR.connect(g);
+        this.nodes.push(pL, pR);
+      } else {
+        osc1.connect(g);
+        osc2.connect(g);
+      }
       g.connect(this.gainNode);
 
       osc1.start();
@@ -337,10 +345,10 @@
     ],
     courses: [],
     flashcards: [
-      { id: 1, subject: "علم النفس الإدراكي", question: "ما هو تأثير زيجارنيك (Zeigarnik Effect) وكيف تستغله في المذاكرة؟", answer: "يميل الدماغ لتذكر المهام غير المكتملة أكثر من المكتملة بـ 90%. استغله ببدء المذاكرة 5 دقائق فقط لفتح حلقة ذهنية تجبر عقلك على إكمالها.", level: 1, nextReview: _day(0) },
+      { id: 1, subject: "علم النفس الإدراكي", question: "ما هو تأثير زيجارنيك (Zeigarnik Effect) وكيف تستغله في المذاكرة؟", answer: "يميل الدماغ لتذكر المهام غير المكتملة أكثر من المكتملة (والأدلة على التأثير مختلطة) استغله ببدء المذاكرة 5 دقائق فقط لفتح حلقة ذهنية تجبر عقلك على إكمالها.", level: 1, nextReview: _day(0) },
       { id: 2, subject: "إدارة الوقت", question: "ما هو قانون باركنسون (Parkinson's Law)؟", answer: "العمل يتمدد ليملأ كل الوقت المتاح لإنجازه. الحل: وضع مواعيد نهائية ضيقة ومصطنعة (Artificial Deadlines).", level: 2, nextReview: _day(0) },
       { id: 3, subject: "الفيزيولوجيا العصبية", question: "كيف يعمل بروتوكول الزفير المزدوج الفسيولوجي (Physiological Sigh)؟", answer: "شهيقان متتاليان عن طريق الأنف ثم زفير طويل وبطيء بالفم، يعيد فتح الحويصلات الهوائية ويخفض معدل ضربات القلب والتوتر العصبي خلال 30 ثانية.", level: 1, nextReview: _day(0) },
-      { id: 4, subject: "استراتيجيات التعلم", question: "ما الفرق بين القراءة السلبية (Passive Reading) والاسترجاع النشط (Active Recall)؟", answer: "إعادة القراءة تعطي شعوراً كاذباً بالإتقان (Illusion of Competence). الاسترجاع النشط (إغلاق الكتاب ومحاولة تذكر المفاهيم واختبار النفس) يزيد نسبة التذكر في الامتحانات بـ 300%.", level: 3, nextReview: _day(1) }
+      { id: 4, subject: "استراتيجيات التعلم", question: "ما الفرق بين القراءة السلبية (Passive Reading) والاسترجاع النشط (Active Recall)؟", answer: "إعادة القراءة تعطي شعوراً كاذباً بالإتقان (Illusion of Competence). الاسترجاع النشط (إغلاق الكتاب ومحاولة تذكر المفاهيم واختبار النفس) يحسّن التذكر بوضوح مقارنة بإعادة القراءة (Roediger & Karpicke, 2006).", level: 3, nextReview: _day(1) }
     ]
   };
 
@@ -372,13 +380,16 @@
   function addXP(amount, reason = "") {
     audio.playClick();
     const s = getStudentState();
-    s.xp = (s.xp || 0) + amount;
-    if (window.FocusPlus) window.FocusPlus.recordActivity(s);
+    const today = new Date().toLocaleDateString("en-CA");
+    if (s.xpDay !== today) { s.xpDay = today; s.xpToday = 0; }
+    const allowed = Math.max(0, Math.min(amount, 500 - (s.xpToday || 0)));
+    s.xp = (s.xp || 0) + allowed;
+    s.xpToday = (s.xpToday || 0) + allowed;
     saveStudentState(s);
     if (window.APP?.toast) {
-      window.APP.toast(`+${amount} XP! ${reason}`);
+      window.APP.toast(allowed ? `+${allowed} XP! ${reason}` : "وصلت للحد اليومي للنقاط (500). ارتاح وكمّل بكرة.");
     }
-    triggerConfetti();
+    if (allowed >= 30) triggerConfetti();
   }
 
   function getStudentLevel(xp) {
@@ -525,7 +536,7 @@
     const s = getStudentState();
     s.studyMinutes = (s.studyMinutes || 0) + minCompleted;
     s.completedSprints = (s.completedSprints || 0) + 1;
-    if (window.FocusPlus) window.FocusPlus.recordMinutes(s, minCompleted);
+        if (window.FocusPlus) { window.FocusPlus.recordMinutes(s, minCompleted); window.FocusPlus.recordActivity(s); }
     saveStudentState(s);
     addXP(50, `إنجاز جلسة تركيز كاملة (${minCompleted} دقيقة)!`);
     try { window.FocusPlus && window.FocusPlus.notifyDone(`🎉 خلصت جلسة ${minCompleted} دقيقة! خد استراحة قصيرة.`); } catch (e) {}
@@ -559,7 +570,9 @@
       updateStudyTimerUI();
     }
   }
-  window.renderStudentHub = renderStudentHub;
+    window.renderStudentHub = renderStudentHub;
+    window.startStudyTimer = startStudyTimer;
+    window.setStudyPreset = setStudyPreset;
 
   // --- Sub-Tab 1: Study Room ---
   function renderStudyRoomHTML() {
@@ -569,7 +582,7 @@
     const tasksHTML = tasks.map(t => `
       <div class="session-task-row">
         <input type="checkbox" class="session-task-checkbox" data-taskid="${t.id}" ${t.done ? "checked" : ""}>
-        <span class="session-task-text ${t.done ? "done" : ""}">${t.text}</span>
+        <span class="session-task-text ${t.done ? "done" : ""}">${escHTML(t.text)}</span>
       </div>
     `).join("");
 
@@ -615,7 +628,7 @@
           <b style="font-size:13px; color:#10b981; margin-right:6px;">غرفة المذاكرة الجماعية الصامتة (Body Doubling):</b>
           <span style="font-size:12px; color:#fff; font-weight:600; margin-right:6px;" id="livePeerCountText">رفيق مذاكرة افتراضي محلي — بدون تتبع أو اتصال</span>
         </div>
-        <span class="badge" style="background:rgba(16,185,129,0.18); color:#10b981; border:1px solid rgba(16,185,129,0.3); font-size:10px;">جلسة حية نشطة</span>
+        <span class="badge" style="background:rgba(16,185,129,0.18); color:#10b981; border:1px solid rgba(16,185,129,0.3); font-size:10px;">جلسة محلية</span>
       </div>
       <div class="body-double-peers-strip" id="livePeersStrip"><span class="peer-study-pill">🎯 جلسة مذاكرة صامتة محلية (بدون شبكة أو تتبع)</span></div>
       <div class="body-double-quote">
@@ -692,8 +705,8 @@
         </button>
 
         <button class="sound-track-btn" data-track="binaural">
-          <span>🧠 موجات 40Hz بيتا (Binaural)</span>
-          <small>تحفيز القشرة المخية</small>
+          <span>🧠 موجات 40Hz جاما (سماعات)</span>
+          <small>( تجريبي ) تحفيز القشرة المخية</small>
         </button>
 
         <button class="btn btn-secondary" id="stopAudioBtn" style="margin-top:10px;">
@@ -931,7 +944,7 @@
           <span class="panel-kicker" style="color:var(--purple); font-size:11px;">SPACED REPETITION & ACTIVE ENCODING</span>
           <h3 style="margin:4px 0 0; color:#fff; font-size:20px;">استوديو الاسترجاع النشط وتحدي الـ Blurting</h3>
           <p style="font-size:12px; color:var(--text-dim); margin-top:2px;">
-            انتقل من الحفظ السطحي إلى الترميز العصبي العميق المعتمد في جامعات كامبريدج وأكسفورد.
+            انتقل من الحفظ السطحي إلى الترميز العصبي العميق .
           </p>
         </div>
         <div>
@@ -982,13 +995,13 @@
 
           <div class="flashcard-actions">
             <button class="btn-card-rate btn-card-easy" onclick="window.rateCard(3)">
-              🟢 سهل (+20 XP · تكرار بعد 4 أيام)
+              🟢 سهل (+20 XP)
             </button>
             <button class="btn-card-rate btn-card-medium" onclick="window.rateCard(2)">
-              🟡 متوسط (+10 XP · تكرار بعد يومين)
+              🟡 متوسط (+10 XP)
             </button>
             <button class="btn-card-rate btn-card-hard" onclick="window.rateCard(1)">
-              🔴 صعب (إعادة مراجعة اليوم)
+              🔴 صعب (+5 XP)
             </button>
           </div>
         `}
@@ -1207,7 +1220,7 @@
           <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:16px; border-radius:12px;">
             <b style="color:var(--amber);">2. صناعة المحتوى التعليمي والتقني</b>
             <p style="font-size:12px; color:var(--text-dim); margin:4px 0 0;">
-              وثق رحلة تعلمك على لينكدإن ويوتيوب. المحرك TAFRA بيوفر لك 4,175 فكرة جاهزة بالسكريبتات والهوكس.
+             وثق رحلة تعلمك على لينكدإن ويوتيوب. ابدأ بفكرة واحدة بسيطة وانشرها
             </p>
           </div>
 
@@ -1219,6 +1232,7 @@
           </div>
         </div>
 
+      </div>
       <div class="panel">
         <span class="panel-kicker" style="color:var(--purple);">COLLEGE BALANCE RULES</span>
         <h3 style="margin-top:4px;">قواعد الموازنة الذهبية للشباب الجامعي</h3>
