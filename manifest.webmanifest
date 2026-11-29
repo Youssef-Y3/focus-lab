@@ -1,0 +1,60 @@
+{
+ "name": "FOCUS LAB × TAFRA OS",
+ "short_name": "FOCUS LAB",
+ "description": "مساحة متكاملة للتعلم وإدارة التركيز والتنفيذ للطلاب والشباب.",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "/",
+ "start_url": "./index.html?source=pwa",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0f1117",
+ "theme_color": "#0f1117",
+ "categories": [
+  "education",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "طوارئ التسويف",
+   "url": "./index.html#student",
+   "icons": [
+    {
+     "src": "assets/icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "الإعدادات",
+   "url": "./index.html#settings",
+   "icons": [
+    {
+     "src": "assets/icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

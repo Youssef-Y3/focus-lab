@@ -1,0 +1,44 @@
+[
+ {
+  "id": "integrated",
+  "title": "الموسوعة النهائية الموحّدة",
+  "description": "المرجع الأساسي: النظام الكامل والمصفوفات والملاحق والكشاف.",
+  "file": "content/integrated.md",
+  "bytes": 787535
+ },
+ {
+  "id": "workflow",
+  "title": "الوركفلو الموسّع",
+  "description": "التشغيل اليومي وأدوات MASTERY OS وسير العمل.",
+  "file": "content/workflow.md",
+  "bytes": 665952
+ },
+ {
+  "id": "deepstudy",
+  "title": "دراسة الكتب والشخصيات — المجلد الأول",
+  "description": "24 عملًا غربيًا و10 شخصيات مع مستويات الاطلاع وحدود النقل.",
+  "file": "content/deepstudy.md",
+  "bytes": 94784
+ },
+ {
+  "id": "dhamm_notes",
+  "title": "ذم الهوى — الملاحظات البحثية",
+  "description": "نتائج القراءة وحدودها وتصحيح ترتيب الموسوعة.",
+  "file": "content/dhamm_notes.md",
+  "bytes": 4818
+ },
+ {
+  "id": "dhamm_sources",
+  "title": "ذم الهوى — سجل المصادر",
+  "description": "بيانات الطبعات والروابط المرجعية.",
+  "file": "content/dhamm_sources.md",
+  "bytes": 3494
+ },
+ {
+  "id": "dhamm_progress",
+  "title": "تقدم الموسوعة العربية",
+  "description": "سجل تراكمي مصحح للترتيب العربي وحالة الدراسة.",
+  "file": "content/dhamm_progress.json.md",
+  "bytes": 5344
+ }
+]

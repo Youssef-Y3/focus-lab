@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#faf9f7" name="theme-color" media="(prefers-color-scheme: light)"/>
+<meta content="#0f1117" name="theme-color" media="(prefers-color-scheme: dark)"/>
+
+<meta content="FOCUS LAB × TAFRA OS — مساحة متكاملة للتعلم وإدارة التركيز والتنفيذ والبحث العلمي للطلاب والشباب." name="description"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="ar_EG"/>
+<meta property="og:title" content="FOCUS LAB × TAFRA OS — نظام التركيز والماستري للطلاب والشباب"/>
+<meta property="og:description" content="مساحة عملية لإدارة التركيز، المذاكرة العميقة، الاسترجاع النشط، ومواجهة التسويف — تعمل بدون إنترنت مع حفظ سحابي اختياري عبر Google."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://focus-tafra.pages.dev/og-image.png"/>
+<meta name="twitter:title" content="FOCUS LAB × TAFRA OS"/>
+<meta name="twitter:description" content="نظام التركيز والماستري الأكاديمي والمهني للطلاب والشباب."/>
+<title>FOCUS LAB × TAFRA OS</title>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://focus-tafra.pages.dev/"/>
+<meta property="og:url" content="https://focus-tafra.pages.dev/"/>
+<meta property="og:site_name" content="FOCUS LAB × TAFRA OS"/>
+<meta property="og:image" content="https://focus-tafra.pages.dev/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="FOCUS LAB"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<script>try{var t=localStorage.getItem("focus_app_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="firebase-config.js"></script>
+
+<link rel="stylesheet" href="assets/css/app.css"/>
+<link rel="stylesheet" href="assets/css/polish.css"/>
+
+
+</head>
+<body>
+<a class="skip-link" href="#mainScroll">تخطّي إلى المحتوى</a>
+<!-- Feather Icons SVG Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <defs>
+    <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <!-- Home Icon -->
+    <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      <polyline points="9 22 9 12 15 12 15 22"/>
+    </symbol>
+
+    <!-- Graduation / Student Icon -->
+    <symbol id="icon-graduation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+      <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+    </symbol>
+
+    <!-- Book Icon -->
+    <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+    </symbol>
+
+    <!-- Tool Icon -->
+    <symbol id="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </symbol>
+
+    <!-- Compass / Journey Icon -->
+    <symbol id="icon-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+    </symbol>
+
+    <!-- Award / Mastery Icon -->
+    <symbol id="icon-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="7"/>
+      <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+    </symbol>
+
+    <!-- Zap / Tafra Icon -->
+    <symbol id="icon-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+
+    <!-- Star / Be Tafra Icon -->
+    <symbol id="icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </symbol>
+
+    <!-- Search / Research Icon -->
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </symbol>
+
+    <!-- Archive Icon -->
+    <symbol id="icon-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="21 8 21 21 3 21 3 8"/>
+      <rect x="1" y="3" width="22" height="5"/>
+      <line x1="10" y1="12" x2="14" y2="12"/>
+    </symbol>
+
+    <!-- Settings Icon -->
+    <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </symbol>
+
+    <!-- Maximize Icon -->
+    <symbol id="icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+    </symbol>
+
+    <!-- Minimize Icon -->
+    <symbol id="icon-minimize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 14h6v6m10-10h-6V4m0 6l7-7M10 14l-7 7"/>
+    </symbol>
+
+    <!-- Volume Icon -->
+    <symbol id="icon-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+    </symbol>
+
+    <!-- Volume X Icon -->
+    <symbol id="icon-volume-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <line x1="23" y1="9" x2="17" y2="15"/>
+      <line x1="17" y1="9" x2="23" y2="15"/>
+    </symbol>
+
+    <!-- Sun Icon -->
+    <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/>
+      <line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/>
+      <line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </symbol>
+
+    <!-- Moon Icon -->
+    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </symbol>
+
+    <!-- 3D Box Icon -->
+    <symbol id="icon-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+      <line x1="12" y1="22.08" x2="12" y2="12"/>
+    </symbol>
+
+    <!-- Close X Icon -->
+    <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand-lockup">
+<div class="brand-mark-prism" data-go="overview" style="cursor:pointer;" title="FOCUS LAB × TAFRA">
+  <svg viewBox="0 0 44 44" class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="prismAuraLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FF6B35"/>
+        <stop offset="50%" stop-color="#FFA826"/>
+        <stop offset="100%" stop-color="#00D2FF"/>
+      </linearGradient>
+      <linearGradient id="coreBeamLogo" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FF6B35"/>
+        <stop offset="100%" stop-color="#00F0FF"/>
+      </linearGradient>
+    </defs>
+    <rect width="44" height="44" rx="12" fill="#0D1117" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <g transform="translate(22, 22)">
+      <polygon points="0,-16 13.86,-8 13.86,8 0,16 -13.86,8 -13.86,-8" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="none"/>
+      <circle cx="0" cy="0" r="4.5" fill="url(#prismAuraLogo)"/>
+      <circle cx="0" cy="0" r="2" fill="#FFFFFF"/>
+      <line x1="-11" y1="0" x2="-6" y2="0" stroke="url(#coreBeamLogo)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="6" y1="0" x2="11" y2="0" stroke="url(#coreBeamLogo)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="0" y1="-11" x2="0" y2="-6" stroke="url(#coreBeamLogo)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="0" y1="6" x2="0" y2="11" stroke="url(#coreBeamLogo)" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="brand-text-block">
+    <div class="brand-name-main">FOCUS LAB <span class="brand-spark-dot">●</span> TAFRA</div>
+    <div class="brand-sub-tag">THE OPERATING SPACE // 2026</div>
+  </div>
+</div>
+</div>
+  <div class="sidebar-label">مساحة العمل</div>
+  <nav aria-label="التنقل الرئيسي" class="primary-nav">
+    <button class="nav-item active" data-page="overview"><svg class="feather-icon"><use xlink:href="#icon-home"/></svg><span>الرئيسية</span><kbd>01</kbd></button>
+    <button class="nav-item" data-page="student"><svg class="feather-icon"><use xlink:href="#icon-graduation"/></svg><span>بوابة شباب الجامعة</span><kbd>★</kbd></button>
+    <button class="nav-item" data-page="learn"><svg class="feather-icon"><use xlink:href="#icon-book"/></svg><span>FOCUS LEARN</span><kbd>02</kbd></button>
+    <button class="nav-item" data-page="tools"><svg class="feather-icon"><use xlink:href="#icon-tool"/></svg><span>FOCUS TOOLS</span><kbd>03</kbd></button>
+    <button class="nav-item" data-page="journey"><svg class="feather-icon"><use xlink:href="#icon-compass"/></svg><span>رحلة 28 يومًا</span><kbd>04</kbd></button>
+    <button class="nav-item" data-page="mastery"><svg class="feather-icon"><use xlink:href="#icon-award"/></svg><span>MASTERY OS</span><kbd>05</kbd></button>
+    <button class="nav-item" data-page="betafra"><svg class="feather-icon"><use xlink:href="#icon-star"/></svg><span>BE TAFRA</span><kbd>07</kbd></button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sidebar-founder-card">
+      <img src="assets/img/founder-thumb.webp" class="founder-sidebar-thumb" alt="يوسف عصام — مؤسس TAFRA" width="96" height="128" decoding="async" />
+      <div class="founder-sidebar-meta">
+        <span class="founder-name">TAFRA</span>
+        <span class="founder-role">Founder & Architect</span>
+      </div>
+    </div>
+    <div class="founder-social-row" aria-label="روابط التواصل">
+      <a class="founder-social-pill" href="https://www.instagram.com/youssef.essam.y3/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="founder-social-pill" href="https://www.facebook.com/youssef.essam.sayed/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="founder-social-pill" href="https://www.youtube.com/@Youssef-Essam" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="founder-social-pill" href="tel:+201060690384" dir="ltr">01060690384</a>
+    </div>
+    <div class="local-status" id="syncStatusCard"><span class="status-dot" id="syncDot"></span><span id="syncStatusText">محفوظ على جهازك</span><small id="syncStatusSub">LOCAL FIRST</small></div>
+    <button class="nav-item subtle" data-page="settings"><svg class="feather-icon"><use xlink:href="#icon-settings"/></svg><span>الإعدادات والبيانات</span></button>
+    <div class="sidebar-version">VERSION 2.0.0 <span>·</span> NOV 2026</div>
+  </div>
+</aside>
+<main class="main-area">
+
+<header class="studio-topbar" id="studioTopbar">
+  <div class="topbar-inner">
+    <div class="topbar-left-brand">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" title="القائمة" aria-label="القائمة"><svg class="feather-icon"><use xlink:href="#icon-menu"/></svg></button>
+      <div class="brand-mark-prism" data-go="overview" style="cursor:pointer;" title="FOCUS LAB × TAFRA">
+  <svg viewBox="0 0 44 44" class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="prismAuraLogo2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FF6B35"/>
+        <stop offset="50%" stop-color="#FFA826"/>
+        <stop offset="100%" stop-color="#00D2FF"/>
+      </linearGradient>
+      <linearGradient id="coreBeamLogo2" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FF6B35"/>
+        <stop offset="100%" stop-color="#00F0FF"/>
+      </linearGradient>
+    </defs>
+    <rect width="44" height="44" rx="12" fill="#0D1117" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+    <g transform="translate(22, 22)">
+      <polygon points="0,-16 13.86,-8 13.86,8 0,16 -13.86,8 -13.86,-8" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="none"/>
+      <circle cx="0" cy="0" r="4.5" fill="url(#prismAuraLogo2)"/>
+      <circle cx="0" cy="0" r="2" fill="#FFFFFF"/>
+      <line x1="-11" y1="0" x2="-6" y2="0" stroke="url(#coreBeamLogo2)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="6" y1="0" x2="11" y2="0" stroke="url(#coreBeamLogo2)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="0" y1="-11" x2="0" y2="-6" stroke="url(#coreBeamLogo2)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="0" y1="6" x2="0" y2="11" stroke="url(#coreBeamLogo2)" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="brand-text-block">
+    <div class="brand-name-main">FOCUS LAB <span class="brand-spark-dot">●</span> TAFRA</div>
+    <div class="brand-sub-tag">THE OPERATING SPACE // 2026</div>
+  </div>
+</div>
+    </div>
+
+    <!-- Center Navigation Pills (Mindly / Contra style) -->
+    <nav class="studio-nav-pills" id="studioNavPills">
+      <button class="nav-item active" data-page="overview"><svg class="feather-icon"><use xlink:href="#icon-home"/></svg><span>الرئيسية</span></button>
+      <button class="nav-item student-pill" data-page="student"><svg class="feather-icon"><use xlink:href="#icon-graduation"/></svg><span>بوابة الشباب</span><span class="badge-spark">★</span></button>
+      <button class="nav-item" data-page="learn"><svg class="feather-icon"><use xlink:href="#icon-book"/></svg><span>المكتبة</span></button>
+      <button class="nav-item" data-page="tools"><svg class="feather-icon"><use xlink:href="#icon-tool"/></svg><span>الأدوات (26)</span></button>
+      <button class="nav-item" data-page="journey"><svg class="feather-icon"><use xlink:href="#icon-compass"/></svg><span>الرحلة (28)</span></button>
+      <button class="nav-item" data-page="mastery"><svg class="feather-icon"><use xlink:href="#icon-award"/></svg><span>الماستري</span></button>
+      <button class="nav-item" data-page="betafra"><svg class="feather-icon"><use xlink:href="#icon-star"/></svg><span>BE TAFRA</span></button>
+    </nav>
+
+    <!-- Topbar Actions Cluster -->
+    <div class="topbar-actions-cluster">
+      <button class="topbar-audio-btn" id="headerAudioBtn" title="أصوات التركيز 40Hz">
+        <span class="audio-equalizer-mini" id="headerAudioWave">
+          <i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i>
+        </span>
+        <span id="audioTrackName">الصوت الحي</span>
+      </button>
+
+      
+      <button class="topbar-streak-btn" id="headerStreakBtn" onclick="window.openShareCardModal()" title="سلسلة الالتزام والماستري 🔥">
+        <span class="streak-flame">🔥</span>
+        <span class="streak-val" id="topbarStreakVal">0 أيام</span>
+      </button>
+
+      <button class="topbar-sos-btn" id="headerSosBtn" onclick="window.openNeuroSOS()" title="طوارئ التسويف الفورية">
+        <span class="sos-beacon"></span>
+        <svg class="feather-icon"><use xlink:href="#icon-zap"/></svg>
+        <span>طوارئ 120s</span>
+      </button>
+
+      <label class="search-pill-compact" title="بحث شامل (⌘K)">
+        <svg class="feather-icon"><use xlink:href="#icon-search"/></svg>
+        <input id="globalSearch" placeholder="بحث شامل..." type="search"/>
+        <kbd>⌘K</kbd>
+      </label>
+
+            <button class="topbar-auth-btn" id="loginBtn" type="button" title="تسجيل الدخول أو إنشاء حساب لحفظ بياناتك سحابياً">
+        <span aria-hidden="true">☁️</span>
+        <span class="auth-label">احفظ تقدمك</span>
+      </button>
+      <div class="topbar-user-pill" id="userAuthPill">
+        <span class="topbar-user-dot" title="متصل بالسحابة"></span>
+        <span id="authUserName">حسابي</span>
+        <button class="topbar-logout-btn" id="logoutBtn" type="button">خروج</button>
+      </div>
+      <button class="topbar-gear" type="button" data-page="settings" title="الإعدادات والبيانات" aria-label="الإعدادات والبيانات"><svg class="feather-icon"><use xlink:href="#icon-settings"/></svg></button>
+      <button class="theme-toggle-btn" id="themeToggleBtn" title="تبديل المظهر">
+        <svg class="feather-icon"><use xlink:href="#icon-sun"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="main-scroll" id="mainScroll">
+<section class="page active" id="page-overview">
+
+<div class="mindly-hero-stage">
+  <!-- Sol Ambient Sunset Aura -->
+  <div class="sol-ambient-aura"></div>
+  <div class="sol-secondary-aura"></div>
+
+  <div class="hero-editorial-center">
+    <!-- Telemetry Kicker -->
+    <div class="hero-telemetry-capsule">
+      <span class="pulse-beacon-live"></span>
+      <span class="telemetry-mono">FOCUS LAB × TAFRA // 2026 MASTER EDITION</span>
+      <span class="telemetry-pipe">|</span>
+      <span class="telemetry-highlight">يعمل بدون إنترنت · حفظ سحابي اختياري</span>
+    </div>
+
+    <!-- Master Editorial Title (Mindly Style) -->
+    <h1 class="hero-master-headline">
+      صفاء الذهن،<br/>
+      <span class="hero-gradient-text">وقوة الفعل والإتقان المطلق.</span>
+    </h1>
+
+    <p class="hero-master-lead">
+      المساحة التشغيلية الذكية لشباب وصُنّاع المستقبل — تجمع بين أسرار التركيز البيولوجي (40Hz)، ومختبر الـ 26 أداة تنفيذية، وخارطة الـ 28 يوماً، ومحرك صناعة المحتوى والأثر الرقمي، في واجهة واحدة صُممت بأرقى معايير التصميم العالمية.
+    </p>
+
+    <!-- High-Impact Dual CTAs -->
+    <div class="hero-action-row">
+      <button class="btn btn-primary-pill" data-go="student">
+        <svg class="feather-icon"><use xlink:href="#icon-graduation"/></svg>
+        <span>ادخل بوابة شباب الجامعة (Study Room)</span>
+        <span class="arrow-glyph">←</span>
+      </button>
+
+      <button class="btn btn-secondary-pill" id="heroScrollWorkflowBtn">
+        <svg class="feather-icon"><use xlink:href="#icon-zap"/></svg>
+        <span>محرك سير العمل الذكي</span>
+      </button>
+
+      <button class="btn btn-ghost-pill" data-go="tools">
+        <svg class="feather-icon"><use xlink:href="#icon-tool"/></svg>
+        <span>مختبر الـ 26 أداة</span>
+      </button>
+    </div>
+
+    <!-- Mindly-Style Central Stage with Founder Portrait & Orbiting Focus Capsules -->
+    <div class="hero-orbit-stage">
+      <!-- Orbit Left Flank (40Hz Audio & 120s SOS) -->
+      <div class="orbit-flank orbit-left">
+        <!-- Capsule 1: 40Hz Audio -->
+        <div class="focus-capsule-card capsule-audio" id="heroCapsuleAudio" data-track="binaural">
+          <div class="capsule-icon-wrap">🧠</div>
+          <div class="capsule-text">
+            <div class="capsule-title">40Hz Acoustic Lab</div>
+            <div class="capsule-desc">موجات جاما وعزل المشتتات</div>
+          </div>
+          <span class="capsule-chip-live">● حي</span>
+        </div>
+
+        <!-- Capsule 2: SOS Rescue -->
+        <div class="focus-capsule-card capsule-sos" data-go="student">
+          <div class="capsule-icon-wrap">🚨</div>
+          <div class="capsule-text">
+            <div class="capsule-title">120s SOS Rescue</div>
+            <div class="capsule-desc">بروتوكول فك التسويف والشلل الذهني</div>
+          </div>
+          <span class="capsule-badge-hot">4 خطوات</span>
+        </div>
+      </div>
+
+      <!-- Central Founder Mindly Showcase -->
+      <div class="founder-centerpiece">
+        <div class="founder-halo-aura"></div>
+        <div class="founder-portrait-card">
+          <img src="assets/img/founder.webp" alt="يوسف عصام — مؤسس TAFRA" class="founder-photo" width="768" height="1024" fetchpriority="high" decoding="async" />
+          <div class="founder-glass-tag">
+            <div class="founder-tag-header">
+              <span class="founder-pulse-dot">●</span>
+              <span class="founder-tag-title">FOUNDER TAFRA</span>
+            </div>
+            <div class="founder-tag-motto">«التركيز ليس صدفة، بل بنية تشغيلية وهندسة يومية.»</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orbit Right Flank (Study Room & 26 Tools) -->
+      <div class="orbit-flank orbit-right">
+        <!-- Capsule 3: Study War-Room & XP -->
+        <div class="focus-capsule-card capsule-study" data-go="student">
+          <div class="capsule-icon-wrap">🎓</div>
+          <div class="capsule-text">
+            <div class="capsule-title">Study Sprint & XP</div>
+            <div class="capsule-desc">المذاكرة العميقة ومقسم المناهج</div>
+          </div>
+          <span class="capsule-badge-xp">+50 XP</span>
+        </div>
+
+        <!-- Capsule 4: 26 Tools Practice Lab -->
+        <div class="focus-capsule-card capsule-tools" data-go="tools">
+          <div class="capsule-icon-wrap">⚡</div>
+          <div class="capsule-text">
+            <div class="capsule-title">26 Execution Tools</div>
+            <div class="capsule-desc">تحويل النية إلى خطوة فورية</div>
+          </div>
+          <span class="capsule-badge-count">26 أداة</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Telemetry Stats Ticker -->
+    <div class="hero-metrics-ribbon">
+      <div class="ribbon-item">
+        <span class="ribbon-num" id="ribbonAssets">196</span>
+        <span class="ribbon-label">مادة معرفية وبطاقة</span>
+      </div>
+      <span class="ribbon-separator">/</span>
+      <div class="ribbon-item">
+        <span class="ribbon-num">26</span>
+        <span class="ribbon-label">بروتوكولاً تنفيذياً</span>
+      </div>
+      <span class="ribbon-separator">/</span>
+      <div class="ribbon-item">
+        <span class="ribbon-num">28</span>
+        <span class="ribbon-label">يوماً لبناء العادات</span>
+      </div>
+      <span class="ribbon-separator">/</span>
+      <div class="ribbon-item">
+        <span class="ribbon-num">40Hz</span>
+        <span class="ribbon-label">موجات جاما للتركيز</span>
+      </div>
+      <span class="ribbon-separator">/</span>
+      <div class="ribbon-item ribbon-live">
+        <span class="live-dot-green">●</span>
+        <span>بياناتك أولًا على جهازك</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bento Live Showcase (Showreel & MyStack Inspired) -->
+
+  
+
+  
+
+  <div class="bento-showcase-grid">
+  <!-- Card 1: 40Hz Live Audio Synthesizer -->
+  <div class="bento-showcase-card spotlight-card audio-bento">
+    <div class="bento-card-header">
+      <div class="bento-tag">[ 40Hz ACOUSTIC LAB ]</div>
+      <span class="pulse-beacon"></span>
+    </div>
+    <div class="bento-card-body">
+      <h3>موجات جاما وعزل المشتتات</h3>
+      <p>توليد ترددات بيولوجية 40Hz ومؤثرات صوتية مطرية لتهدئة القشرة الدماغية وزيادة استيعاب المعلومات.</p>
+      <div class="bento-audio-bars" id="bentoAudioBars">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="bento-card-footer">
+      <button class="btn-bento-action" id="bentoAudioToggleBtn">
+        <span>🎧 تشغيل الصوت الحي</span>
+      </button>
+      <span class="bento-meta-txt">100% توليد لحظي WebAudio</span>
+    </div>
+  </div>
+
+  <!-- Card 2: SOS Procrastination Breaker -->
+  <div class="bento-showcase-card spotlight-card sos-bento">
+    <div class="bento-card-header">
+      <div class="bento-tag">[ 120s SOS RESCUE ]</div>
+      <svg class="feather-icon bento-icon"><use xlink:href="#icon-zap"/></svg>
+    </div>
+    <div class="bento-card-body">
+      <h3>طوارئ كسر التسويف</h3>
+      <p>بروتوكول الطوارئ السريع لفك الشلل الذهني والبدء في المذاكرة أو العمل خلال دقيقتين فقط.</p>
+      <div class="bento-sos-meter">
+        <div class="meter-bar" style="width: 85%;"></div>
+        <span class="meter-lbl">بروتوكول بدء سريع في 120 ثانية</span>
+      </div>
+    </div>
+    <div class="bento-card-footer">
+      <button class="btn-bento-action sos-btn" id="bentoSosLaunchBtn">
+        <span>⚡ تفعيل بروتوكول الإنقاذ</span>
+      </button>
+      <span class="bento-meta-txt">4 خطوات حاسمة</span>
+    </div>
+  </div>
+
+  <!-- Card 3: Active Recall 3D Hologram -->
+  <div class="bento-showcase-card spotlight-card recall-bento">
+    <div class="bento-card-header">
+      <div class="bento-tag">[ ACTIVE RECALL 3D ]</div>
+      <svg class="feather-icon bento-icon"><use xlink:href="#icon-book"/></svg>
+    </div>
+    <div class="bento-card-body">
+      <h3>بطاقات الاسترجاع الذكي 3D</h3>
+      <p>تثبيت المفاهيم بالقوة العصبية عبر تقنية الاسترجاع الذاتي بدلاً من وهم القراءة السلبية.</p>
+      <div class="bento-mini-card" id="bentoMiniCard" onclick="this.classList.toggle('flipped'); if(window.FocusAudio) window.FocusAudio.playClick();">
+        <div class="mini-front">
+          <span>سؤال: ما الفرق بين التركيز السطحي والعميق؟</span>
+          <small>اضغط لقلب البطاقة ↻</small>
+        </div>
+        <div class="mini-back">
+          <span>السطحي: مهام مشتتة. العميق: عمل معرفي مكثف يرفع القيمة.</span>
+          <small>✓ استرجاع نشط</small>
+        </div>
+      </div>
+    </div>
+    <div class="bento-card-footer">
+      <button class="btn-bento-action" data-go="student">
+        <span>تدريب البطاقات الكامل</span>
+      </button>
+      <span class="bento-meta-txt">+50 XP لكل جولة</span>
+    </div>
+  </div>
+
+  <!-- Card 4: Habit Architecture & Streak -->
+  <div class="bento-showcase-card spotlight-card journey-bento">
+    <div class="bento-card-header">
+      <div class="bento-tag">[ 28-DAY ARCHITECTURE ]</div>
+      <svg class="feather-icon bento-icon"><use xlink:href="#icon-compass"/></svg>
+    </div>
+    <div class="bento-card-body">
+      <h3>بناء نظام التركيز المستمر</h3>
+      <p>خارطة يومية تدرجية تنقلك من التشتت إلى الانضباط الصارم خطوة بخطوة على مدار 4 أسابيع.</p>
+      <div class="bento-week-pills" id="bentoWeekPills"></div>
+    </div>
+    <div class="bento-card-footer">
+      <button class="btn-bento-action" data-go="journey">
+        <span>متابعة الرحلة اليومية ↗</span>
+      </button>
+      <span class="bento-meta-txt" id="bentoJourneyMeta">ابدأ يومك الأول</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-heading compact-heading">
+<div><div class="eyebrow">THE SYSTEM AT A GLANCE</div><h2>المساحة كلها في نظرة واحدة</h2></div>
+<span class="live-chip"><i></i> بيانات المصادر المدمجة</span>
+</div>
+<div class="metrics-grid" id="overviewMetrics"></div>
+<div class="overview-grid">
+
+<div class="editorial-manifesto-card spotlight-card">
+  <div class="editorial-kicker">[ HUMAN BENCHMARK // AXIOM // ذوق وانضباط ]</div>
+  <blockquote class="editorial-quote">
+    «التركيز ليس مجرد حجبٍ للمشتتات؛ بل هو فنّ اختيار المعركة التي تستحق استثمار عمرك فيها، وتحويل المعرفة الراكدة إلى أثرٍ حقيقيٍ وفعلٍ يوميٍ متراكم.»
+  </blockquote>
+  <div class="editorial-author-row">
+    <span class="author-avatar">◈</span>
+    <span class="author-name">FOCUS LAB × TAFRA</span>
+    <span class="author-dot">·</span>
+    <span class="author-spec">STUDIO EDITION 2026</span>
+    <span class="author-benchmark">VERIFIED STUDY EDITION</span>
+  </div>
+</div>
+
+<div class="interactive-workflow-hub spotlight-card" id="interactiveWorkflowHub">
+  <div class="workflow-hub-header">
+    <div class="workflow-hub-title">
+      <div class="hub-icon">⚡</div>
+      <div>
+        <div class="eyebrow" >THE OPERATING PIPELINE // مسار العمل التفاعلي</div>
+        <h3>محرك سير العمل الذكي</h3>
+        <p>اختر مسارك لتنشيط الخطوات التكتيكية، تشغيل الأدوات، ومتابعة الإنجاز لحظياً.</p>
+      </div>
+    </div>
+    <div class="flow-mode-switch" id="flowModeSwitch">
+      <button class="flow-mode-btn active" id="btnStudentFlow" data-flow="student">
+        <svg class="feather-icon"><use xlink:href="#icon-graduation"/></svg>
+        <span>مسار الطالب والشباب</span>
+      </button>
+      
+    </div>
+  </div>
+
+  <div class="workflow-pipeline-track" id="workflowTrack">
+    <!-- Populated dynamically by JavaScript -->
+  </div>
+
+  <div class="workflow-inspector-card" id="workflowInspector">
+    <!-- Populated dynamically by JavaScript -->
+  </div>
+</div>
+
+<div class="panel next-panel">
+<div class="panel-head"><div><span class="panel-kicker">YOUR NEXT MOVE</span><h3>الخطوة التالية</h3></div><span class="spark">✦</span></div>
+<div class="next-move" id="nextMove"></div>
+<button class="text-link" data-go="mastery">افتح مساحة التنفيذ <span>←</span></button>
+</div>
+</div>
+<div class="overview-grid lower-grid">
+<div class="panel progress-panel">
+<div class="panel-head"><div><span class="panel-kicker">28-DAY LEARNING PATH</span><h3>تقدم الرحلة</h3></div><a class="text-link" data-go="journey">التفاصيل ←</a></div>
+<div class="journey-progress"><div class="progress-ring" id="journeyRing"><span id="journeyPct">0%</span></div><div><b dir="ltr" id="journeyCount">0 / 28</b><small>يوم مكتمل</small><p>كل يوم خطوة صغيرة؛ لا يلزم تنفيذ الأيام دفعة واحدة.</p></div></div>
+<div class="mini-week-bars" id="weekBars"></div>
+</div>
+</div>
+<div class="footnote-strip"><span>◈</span> الأرقام المعروضة تعكس سجلات الملفات التي تم استيرادها، لا نتائج أداء أو إنجازًا تسويقيًا. مؤشرات KPI تظل أهدافًا مخططة حتى تُدخل نتائج فعلية.</div>
+</section>
+
+      <section class="page" id="page-student">
+        <div class="student-hero-banner">
+          <div class="student-level-card">
+            <div class="student-avatar-box">
+              <div class="student-avatar" id="studentAvatar">🦁</div>
+              <div class="student-title-box">
+                <div class="student-title-flex">
+                  <span class="panel-kicker" class="student-kicker-accent">STUDENT MASTERY HUB</span>
+                  <span class="badge" class="badge-level" id="studentLevelTag">المستوى 3</span>
+                </div>
+                <h2 id="studentTitle">وحش المذاكرة والعمل العميق</h2>
+                <p>أنت تبني انضباطك الأكاديمي والمهني خطوة بخطوة بعيداً عن وهم التشتت والدوبامين الرخيص.</p>
+              </div>
+            </div>
+            <div class="xp-progress-container">
+              <div class="xp-label-row">
+                <span>نقاط الخبرة (XP)</span>
+                <span id="xpCountLabel">180 / 300 XP</span>
+              </div>
+              <div class="xp-progress-bar">
+                <div class="xp-progress-fill" id="xpProgressFill" style="width: 60%;"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="student-stats-grid">
+            <div class="student-stat-item">
+              <b id="statStreak">3 🔥</b>
+              <span>أيام التزام متواصل</span>
+            </div>
+            <div class="student-stat-item">
+              <b id="statStudyMin">90 ⏱️</b>
+              <span>دقيقة مذاكرة مركزة</span>
+            </div>
+            <div class="student-stat-item">
+              <b id="statSprints">4 🎯</b>
+              <span>جلسات بومودورو مكتملة</span>
+            </div>
+            <div class="student-stat-item">
+              <b id="statCourses">2 📚</b>
+              <span>مقررات قيد الدراسة</span>
+            </div>
+            <div class="student-stat-item">
+              <b id="statSos">2 🛡️</b>
+              <span>مرات التغلب على التسويف</span>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+            <button class="btn btn-secondary btn-small" onclick="window.openShareCardModal()" style="display:flex; align-items:center; gap:6px; font-weight:700; border-color:rgba(255,107,53,0.4); color:#fff; background:rgba(255,107,53,0.1);">
+              <span>📸 استخراج بطاقة الماستري للمشاركة (Story)</span>
+              <span class="badge" style="background:#FF6B35; color:#fff; font-size:10px;">جديد</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Student Sub-Tabs -->
+        <div class="student-subtabs" id="studentSubtabs">
+          <button class="student-tab-btn active" data-stab="study"><span>⏱️</span><span>غرفة المذاكرة والأصوات</span></button>
+          <button class="student-tab-btn" data-stab="sos"><span>🚨</span><span>طوارئ التسويف الفورية</span></button>
+          <button class="student-tab-btn" data-stab="syllabus"><span>📅</span><span>مقسم المناهج والامتحانات</span></button>
+          <button class="student-tab-btn" data-stab="flashcards"><span>🗂️</span><span>بطاقات الاسترجاع النشط</span></button>
+          <button class="student-tab-btn" data-stab="doctor"><span>🩺</span><span>مرشد التركيز الجامعي</span></button>
+          <button class="student-tab-btn" data-stab="career"><span>🚀</span><span>بناء مهارات وسوق العمل</span></button>
+        </div>
+
+        <!-- Sub-tab content containers -->
+        <div id="studentTabContent" class="dark-island" data-theme="dark"></div>
+      </section>
+
+
+<section class="page" id="page-learn">
+<div class="page-intro"><div><div class="eyebrow">FOCUS LEARN / KNOWLEDGE BASE</div><h1>مكتبة الفهم والتحقق</h1><p>كتب، شخصيات، بطاقات بحثية، ومفاهيم قابلة للبحث. كل مادة تحتفظ بدرجة الاطلاع وحدود الاستنتاج.</p></div><div class="intro-stat"><b>33</b><span>RESEARCH CARDS</span></div></div>
+<div class="tab-row" data-tabs="learn">
+<button class="tab active" data-tab="arabicBooks">المكتبة العربية</button><button class="tab" data-tab="westernWorks">الأعمال الغربية</button><button class="tab" data-tab="people">الشخصيات</button><button class="tab" data-tab="researchCards">بطاقات البحث</button><button class="tab" data-tab="ideas">91 فكرة</button><button class="tab" data-tab="archive">📖 الموسوعة</button><button class="tab" data-tab="myLibrary">📚 مكتبتي وقراءاتي</button><button class="tab" data-tab="dailyTasks">✅ المهام اليومية</button>
+</div>
+<div class="content-stage" id="learnContent"></div>
+</section>
+<section class="page" id="page-tools">
+<div class="page-intro"><div><div class="eyebrow">FOCUS TOOLS / PRACTICE LAB</div><h1>الأدوات العملية</h1><p>26 أداة قصيرة لتحويل النية إلى خطوة واضحة. اختر أداة، أدخل بياناتك، وخذ مخرجًا يمكنك استخدامه فورًا.</p></div><div class="intro-stat"><b>26</b><span>INTERACTIVE TOOLS</span></div></div>
+<div class="filter-row"><input class="field search-field" id="toolSearch" placeholder="ابحث عن أداة أو مشكلة..." type="search"/><select class="field" id="toolGroup"><option value="all">كل الأدوات</option><option value="start">البدء والتركيز</option><option value="plan">الأهداف والتخطيط</option><option value="execute">التنفيذ وإدارة العمل</option><option value="learn">التعلم والمراجعة</option><option value="recover">الطاقة والتعافي</option><option value="reflect">المراجعة والتواصل</option></select></div>
+<div class="tool-grid" id="toolsGrid"></div>
+</section>
+<section class="page" id="page-journey">
+<div class="page-intro"><div><div class="eyebrow">FOCUS JOURNEY / 28 DAYS</div><h1>رحلة بناء التركيز</h1><p>مسار تعليمي من أربعة أسابيع: وعي، اتجاه، تنفيذ، ثم استمرارية. اختر يومًا ونفّذ الإجراء وسجّل الناتج.</p></div><div class="intro-stat"><b id="journeyHeaderPct">0%</b><span>YOUR PROGRESS</span></div></div>
+<div class="journey-topline"><div class="journey-stat"><span>مكتمل</span><b id="jCompleted">0</b></div><div class="journey-stat"><span>متبقٍ</span><b id="jRemaining">28</b></div><div class="journey-stat"><span>الأسبوع الحالي</span><b id="jWeek">01 / 04</b></div><div class="journey-stat wide"><span>تاريخ البداية (اختياري لإعادة جدولة الأيام)</span><input class="field small-field" id="journeyStart" type="date"/></div></div>
+<div class="journey-weeks" id="journeyWeeks"></div>
+<div class="panel day-detail empty-state" id="journeyDayDetail">اختر يومًا من الرحلة لعرض الإجراء والمخرج.</div>
+</section>
+<section class="page" id="page-mastery">
+<div class="page-intro"><div><div class="eyebrow">MASTERY OS / EXECUTION SYSTEM</div><h1>نظام إدارة التنفيذ</h1><p>حوّل الالتزامات المفتوحة إلى مهام محددة، وخطوات قابلة للإغلاق، ومراجعات تساعدك على تعديل النظام لا جلد الذات.</p></div><div class="intro-stat"><b id="taskCount">0</b><span>OPEN ITEMS</span></div></div>
+<div class="mastery-flow" id="masteryFlow"></div>
+<div class="mastery-layout">
+<div class="panel task-panel">
+<div class="panel-head"><div><span class="panel-kicker">CAPTURE → CLARIFY → EXECUTE</span><h3>مساحة المهام</h3></div><button class="btn btn-primary btn-small" id="newTaskBtn">＋ مهمة جديدة</button></div>
+<form class="task-form" id="taskForm">
+<input class="field" name="title" placeholder="ما الشيء الذي تريد إغلاقه؟" required=""/>
+<div class="form-row"><select class="field" name="stage"><option>Capture</option><option>Clarify</option><option>Select</option><option>Define</option><option>Plan</option><option>Prepare</option><option>Execute</option><option>Close</option><option>Review</option></select><select class="field" name="priority"><option value="medium">متوسطة</option><option value="high">عالية</option><option value="low">منخفضة</option></select><input class="field" name="due" type="date"/></div>
+<textarea class="field" name="next" placeholder="الخطوة التالية القابلة للتنفيذ..." rows="2"></textarea>
+<button class="btn btn-primary" type="submit">إضافة إلى مساحة التنفيذ <svg class="feather-icon"><use xlink:href="#icon-compass"/></svg></button>
+</form>
+<div class="task-filters"><button class="chip active" data-taskfilter="open">المفتوحة</button><button class="chip" data-taskfilter="all">الكل</button><button class="chip" data-taskfilter="done">المغلقة</button></div>
+<div class="task-list" id="taskList"></div>
+</div>
+<div class="side-stack">
+<div class="panel"><div class="panel-head"><div><span class="panel-kicker">WEEKLY REVIEW</span><h3>مراجعة سريعة</h3></div><span class="spark">↻</span></div>
+<form class="stack-form" id="weeklyForm"><label>ما الذي أُغلق؟<textarea class="field" name="done" rows="2"></textarea></label><label>ما أكبر احتكاك؟<textarea class="field" name="friction" rows="2"></textarea></label><label>ما التعديل الصغير؟<textarea class="field" name="adjustment" rows="2"></textarea></label><button class="btn btn-secondary" type="submit">حفظ المراجعة</button></form><div class="history-list" id="weeklyHistory"></div>
+</div>
+<div class="panel principle-panel"><span class="panel-kicker">OPERATING PRINCIPLE</span><h3>لا تُحسّن القائمة فقط؛ حسّن طريقة العمل.</h3><p>التقط مرة، وضّح مرة، اختر ما يستحق، ثم عرّف مخرجًا وخطوة تالية. أغلق الحلقة بالمراجعة.</p></div>
+</div>
+</div>
+</section>
+<section class="page" id="page-betafra">
+<div class="page-intro"><div><div class="eyebrow">BE TAFRA / INSTITUTIONAL EXPERIENCE</div><h1>مسار التجربة المؤسسية</h1><p>واجهة منظمة لعرض القيمة التعليمية وتجربة الطالب ومقترح البرنامج الجامعي، مع فصل الحقائق المثبتة عن المقترحات.</p></div><div class="intro-stat"><b>02</b><span>USER JOURNEYS</span></div></div>
+<div class="tab-row" data-tabs="betafra"><button class="tab active" data-tab="student">رحلة الطالب</button><button class="tab" data-tab="institution">رحلة الجامعة</button><button class="tab" data-tab="pilot">تصميم Pilot</button><button class="tab" data-tab="safeguards">الحوكمة والخصوصية</button></div>
+<div class="content-stage" id="betafraContent"></div>
+<div class="contact-strip-card">
+  <div>
+    <h4>تواصل مباشر — يوسف عصام (TAFRA)</h4>
+    <p>للاستفسارات الجامعية أو الشراكات المؤسسية</p>
+  </div>
+  <div class="founder-social-row" style="margin:0;">
+    <a class="founder-social-pill" href="https://www.instagram.com/youssef.essam.y3/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a class="founder-social-pill" href="https://www.facebook.com/youssef.essam.sayed/" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a class="founder-social-pill" href="https://www.youtube.com/@Youssef-Essam" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a class="founder-social-pill" href="https://wa.me/201060690384" target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp: 01060690384</a>
+    <a class="founder-social-pill" href="tel:+201060690384" dir="ltr">اتصال: 01060690384</a>
+  </div>
+</div>
+</section>
+<section class="page" id="page-settings">
+<div class="page-intro"><div><div class="eyebrow">SETTINGS / YOUR DATA</div><h1>حسابك وبياناتك</h1><p>بياناتك محفوظة على جهازك دائمًا. لو سجّلت الدخول بجوجل، بتتحفظ كمان في حسابك وتفتحها من أي جهاز.</p></div><div class="intro-stat"><b>YOU</b><span>OWN YOUR DATA</span></div></div>
+<div class="settings-grid">
+
+<div class="panel" id="cloudPanel">
+<span class="panel-kicker">ACCOUNT &amp; SYNC</span>
+<h3>الحفظ السحابي</h3>
+<p id="cloudStatusLong">أنت غير مسجّل. تقدمك محفوظ على هذا الجهاز فقط.</p>
+<div class="button-row">
+<button class="btn btn-primary" id="cloudSignIn" type="button">تسجيل الدخول بجوجل</button>
+<button class="btn btn-secondary" id="cloudSyncNow" type="button" hidden>مزامنة الآن</button>
+</div>
+<div class="inline-feedback" id="cloudFeedback" role="status"></div>
+</div>
+
+<div class="panel">
+<span class="panel-kicker">BACKUP</span>
+<h3>نسخة احتياطية من بياناتك</h3>
+<p>صدّر المهام والتقدم والملاحظات في ملف JSON، واستورده على أي جهاز. ننصحك بعمل نسخة كل فترة حتى لو مسجّل دخول.</p>
+<div class="button-row"><button class="btn btn-primary" id="exportData" type="button">تصدير بياناتي JSON ↓</button><label class="btn btn-secondary file-button">استيراد JSON ↑<input accept="application/json" id="importData" type="file"/></label></div>
+<div class="inline-feedback" id="dataStatus" role="status"></div>
+</div>
+
+<div class="panel">
+<span class="panel-kicker">INSTALL</span>
+<h3>ثبّته كتطبيق على موبايلك</h3>
+<p id="installHelp">يفتح من الشاشة الرئيسية بدون شريط المتصفح ويشتغل بدون إنترنت.</p>
+<div class="button-row"><button class="btn btn-primary" id="installAppBtn" type="button" hidden>تثبيت التطبيق</button><button class="btn btn-secondary" id="notifyBtn" type="button">تفعيل تنبيه انتهاء الجلسة</button></div>
+</div>
+
+<div class="panel">
+<span class="panel-kicker">PRIVACY</span>
+<h3>إيه اللي بيتحفظ وفين؟</h3>
+<ul class="plain-list">
+<li>بدون حساب: كل شيء في متصفحك فقط ولا يُرسل لأي جهة.</li>
+<li>مع حساب جوجل: نسخة من تقدمك ومهامك وملاحظاتك تُحفظ في حسابك على Firebase، ولا يراها غيرك.</li>
+<li>لا نستخدم إعلانات ولا نبيع بياناتك.</li>
+<li>تقدر تمسح بياناتك السحابية وحسابك بالكامل بنفسك من هنا.</li>
+</ul>
+<p class="muted-text"><a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a></p>
+</div>
+
+<div class="panel danger-zone">
+<span class="panel-kicker">DANGER ZONE</span>
+<h3>مسح البيانات</h3>
+<p>«مسح بيانات الجهاز» يحذف تقدمك المحلي (ولو كنت مسجّلًا، التغيير يتزامن مع حسابك). «حذف حسابي» يحذف بياناتك السحابية وحساب الدخول نهائيًا.</p>
+<div class="button-row"><button class="btn btn-danger" id="resetData" type="button">مسح بيانات الجهاز</button><button class="btn btn-danger" id="cloudDelete" type="button" hidden>حذف حسابي وبياناتي السحابية</button></div>
+</div>
+
+<div class="panel">
+<span class="panel-kicker">ABOUT</span>
+<h3>عن النسخة</h3>
+<p>FOCUS LAB × TAFRA OS — مساحة للتركيز والمذاكرة والتنفيذ. المحتوى البحثي إرشادي تعليمي وليس بديلًا عن متخصص.</p>
+<p class="muted-text">الإصدار 2.0.0 · نوفمبر 2026 · تواصل: <a href="https://wa.me/201060690384" target="_blank" rel="noopener noreferrer">واتساب</a></p>
+</div>
+
+</div>
+</section>
+
+
+
+</div>
+</main>
+<div class="mobile-bottom-nav">
+<button class="mobile-nav-pill active" data-page="overview"><svg class="feather-icon"><use xlink:href="#icon-home"/></svg><span>الرئيسية</span></button>
+<button class="mobile-nav-pill" data-page="student"><svg class="feather-icon"><use xlink:href="#icon-graduation"/></svg><span>الجامعة</span></button>
+<button class="mobile-nav-pill" data-page="tools"><svg class="feather-icon"><use xlink:href="#icon-tool"/></svg><span>الأدوات</span></button>
+<button class="mobile-nav-pill" data-page="journey"><svg class="feather-icon"><use xlink:href="#icon-compass"/></svg><span>الرحلة</span></button>
+<button class="mobile-nav-pill" id="mobileMoreBtn" type="button" aria-label="المزيد"><svg class="feather-icon"><use xlink:href="#icon-more"/></svg><span>المزيد</span></button>
+</div></div>
+<div aria-hidden="true" class="modal-backdrop" id="toolModal"><div aria-labelledby="modalTitle" aria-modal="true" class="modal-window" role="dialog"><div class="modal-header"><div><span class="panel-kicker">FOCUS TOOLS / INTERACTIVE</span><h2 id="modalTitle">أداة</h2><p id="modalDescription"></p></div><button aria-label="إغلاق" class="icon-button close-modal" id="closeModal">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-footer"><span>كل النتائج إرشادية تعليمية وليست تشخيصًا أو علاجًا.</span><button class="btn btn-secondary" id="closeModal2">إغلاق</button></div></div></div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<div aria-hidden="true" class="command-palette" id="commandPalette"><div class="command-box"><input id="commandInput" placeholder="اكتب اسم القسم أو الأداة..."/><div id="commandResults"></div><small>ESC للإغلاق · ENTER للفتح</small></div></div>
+
+
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="zen-overlay" id="zenModal">
+<div class="zen-header-bar">
+<span class="badge" class="badge-zen">ZEN STUDY MODE</span>
+<button class="btn btn-secondary" id="closeZenBtn">خروج من وضع الزن (ESC)</button>
+</div>
+<div class="zen-timer-wrap">
+<div class="zen-digits" id="zenDigits">25:00</div>
+<div class="zen-task-title" id="zenTaskTitle">المهمة الحالية قيد الإنجاز</div>
+<div class="zen-timer-actions">
+<button class="btn-timer-primary" id="zenToggleBtn">▶️ تشغيل</button>
+<button class="btn-timer-secondary" id="zenResetBtn">🔄 إعادة ضبط</button>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+<!-- Phase 4: Viral Mastery Share Card Modal -->
+<div class="share-card-overlay" id="shareCardModal" onclick="if(event.target===this)window.closeShareCardModal()" aria-hidden="true">
+  <div class="share-card-window dark-island" data-theme="dark">
+    <div class="checkout-header" style="background:rgba(255,107,53,0.08); border-bottom:1px solid rgba(255,107,53,0.2);">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:20px;">🏆</span>
+        <div>
+          <span class="panel-kicker" style="color:var(--amber); margin:0; font-size:10px;">COGNITIVE MASTERY BADGE</span>
+          <h3 style="margin:2px 0 0; color:#fff; font-size:17px; font-weight:800;">بطاقة إنجاز الماستري الأسبوعي</h3>
+        </div>
+      </div>
+      <button class="close-neuro-sos" onclick="window.closeShareCardModal()" title="إغلاق (ESC)">✕</button>
+    </div>
+
+    <!-- The Sharable Visual Card -->
+    <div class="mastery-social-card" id="socialShareCard">
+      <div class="mastery-card-header">
+        <div>
+          <span style="font-size:10px; font-weight:800; color:var(--accent); letter-spacing:1px; display:block;">FOCUS LAB × TAFRA OS</span>
+          <b style="font-size:15px; color:#fff;" id="shareCardStudentTitle">⚡ المستوى 2: باحث مركز</b>
+        </div>
+        <span class="badge" style="background:rgba(255,107,53,0.18); color:#FF6B35; border:1px solid rgba(255,107,53,0.3); font-size:11px;" id="shareCardStreakBadge">🔥 3 أيام متتالية</span>
+      </div>
+
+      <div class="mastery-card-stats-grid">
+        <div class="mastery-stat-box">
+          <b id="shareCardStudyMin" style="color:#00B4D8;">90 ⏱️</b>
+          <span>دقيقة عمل عميق</span>
+        </div>
+        <div class="mastery-stat-box">
+          <b id="shareCardSprints" style="color:#10b981;">4 🎯</b>
+          <span>جلسات بومودورو مكتملة</span>
+        </div>
+        <div class="mastery-stat-box">
+          <b id="shareCardXP" style="color:#FF6B35;">180 XP</b>
+          <span>نقاط الخبرة المعرفية</span>
+        </div>
+        <div class="mastery-stat-box">
+          <b id="shareCardSos" style="color:#f43f5e;">2 🛡️</b>
+          <span>مرات قهر التسويف</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); border-radius:10px; padding:10px; text-align:center; font-size:11px; color:#a7f3d0; margin-top:10px;">
+        🧠 <b>حالة الدماغ:</b> القشرة الجبهية في أوج نشاطها الإدراكي (Peak Focus Flow).
+      </div>
+
+      <div class="mastery-card-footer">
+        <span>منصة التركيز والماستري للشباب</span>
+        <b style="color:#fff;">#FOCUS_LAB</b>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="padding:0 24px 24px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="window.copyMasteryCardText()" style="flex:1; background:linear-gradient(135deg, #FF6B35, #e11d48); border:0; padding:12px; font-weight:800; font-size:13px;">
+        📋 نسخ نص الإنجاز للمشاركة
+      </button>
+      <button class="btn btn-secondary" onclick="window.shareOnWhatsApp()" style="background:#25D366; color:#000; font-weight:800; border:0; padding:12px 18px; font-size:13px;">
+        💬 واتساب
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Neuro-Triage 120s Floating Modal -->
+<div class="neuro-sos-overlay" id="neuroSosModal" onclick="if(event.target===this)window.closeNeuroSOS()" aria-hidden="true">
+  <div class="neuro-sos-window dark-island" data-theme="dark">
+    <div class="neuro-sos-header">
+      <div class="neuro-sos-title-cluster">
+        <span class="beacon-pulse-red"></span>
+        <div>
+          <span class="panel-kicker" style="color:#f43f5e; margin:0; font-size:10px;">NEURO-TRIAGE PROTOCOL · 120 SECONDS</span>
+          <h3 style="margin:2px 0 0; color:#fff; font-size:17px; font-weight:800;">🚨 طوارئ التسويف والشلل الذهني الفوري</h3>
+        </div>
+      </div>
+      <button class="close-neuro-sos" id="closeNeuroSosModalBtn" onclick="window.closeNeuroSOS()" title="إغلاق (ESC)">✕</button>
+    </div>
+    <div class="neuro-sos-body" id="neuroSosModalContent">
+
+      <div style="text-align:center;">
+        <span class="panel-kicker" style="color:var(--emerald); font-size:11px;">الخطوة 1 من 3: إعادة ضبط الجهاز العصبي (Stanford Sigh)</span>
+        <h3 style="color:#fff; margin:6px 0 10px; font-size:18px;">التنفس الفسيولوجي المزدوج المهدئ</h3>
+        <p style="font-size:13px; color:var(--text-dim); max-width:480px; margin:0 auto 20px; line-height:1.6;">
+          التسويف ليس كسلاً — هو توتر لاواعي في الجهاز العصبي السمبثاوي. هذا التمرين يخفض نبضات القلب ويعيد تشغيل القشرة الجبهية فورياً.
+        </p>
+
+        <div class="breathing-circle-container" style="margin:20px auto;">
+          <div class="breathing-glow-ring" id="modalBreathingRing"></div>
+          <div class="breathing-text" id="modalBreathingText" style="font-size:14px; font-weight:700;">اضغط لبدء دورة التنفس</div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px; margin-top:24px;">
+          <button class="btn btn-primary" id="modalStartBreathBtn" style="padding:10px 24px; font-weight:700; background:linear-gradient(135deg, #10b981, #059669); border:0;">
+            🫁 ابدأ تمرين التنفس (3 دورات · 36s)
+          </button>
+          <button class="btn btn-secondary" onclick="window.nextNeuroStep(2)">
+            تخطي للخطوة التالية ➔
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/student.js" defer></script>
+<script src="assets/js/platform.js" defer></script>
+<script src="assets/js/cloud.js" type="module"></script>
+<script src="assets/js/pwa.js" defer></script>
+</body>
+</html>
