@@ -1219,13 +1219,6 @@
           </div>
         </div>
 
-        <div style="margin-top:22px;">
-          <button class="btn btn-primary" onclick="window.FocusAudio.playClick(); window.APP.openPage('tafra')">
-            ✦ استكشف بنك الـ 4,175 فكرة محتوى في TAFRA ENGINE
-          </button>
-        </div>
-      </div>
-
       <div class="panel">
         <span class="panel-kicker" style="color:var(--purple);">COLLEGE BALANCE RULES</span>
         <h3 style="margin-top:4px;">قواعد الموازنة الذهبية للشباب الجامعي</h3>
