@@ -1,6 +1,6 @@
 // FOCUS LAB service worker — network-first, so every change you push shows up immediately;
 // the cache only serves as the offline fallback.
-const CACHE = "focus-v2";
+const CACHE = "focus-v3";
 const PRECACHE = ["./", "index.html", "manifest.webmanifest", "favicon.svg", "firebase-config.js",
   "assets/css/app.css", "assets/css/polish.css", "assets/js/data.js", "assets/js/app.js", "assets/js/student.js",
   "assets/js/platform.js", "assets/js/cloud.js", "assets/js/pwa.js",
@@ -20,8 +20,8 @@ self.addEventListener("fetch", (e) => {
     const cached = await cache.match(r);
     try {
       const net = fetch(r);
-      const res = cached ? await Promise.race([net, new Promise((_, rej) => setTimeout(rej, 3500))]) : await net;
-      if (res && res.status === 200 && res.type === "basic") cache.put(r, res.clone());
+      const res = cached ? await Promise.race([net, new Promise((_, rej) => setTimeout(rej, 1200))]) : await net;
+      if (res && res.status === 200 && res.type === "basic") e.waitUntil(cache.put(r, res.clone()));
       return res;
     } catch (err) {
       if (cached) return cached;
