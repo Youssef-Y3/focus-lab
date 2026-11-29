@@ -895,7 +895,6 @@ function executeGlobalSearch(q){
  D.people.forEach(x=>{if(`${x.title} ${x.body}`.toLowerCase().includes(q))matches.push({type:"people",page:"learn",title:x.title,detail:"الشخصيات",id:x.sequence});});
  D.research_cards.forEach(x=>{if(`${x.source_title} ${x.finding} ${x.limit}`.toLowerCase().includes(q))matches.push({type:"researchCards",page:"learn",title:x.source_title,detail:"بطاقة بحثية",id:x.id});});
  D.ideas.forEach(x=>{if(`${x.title} ${x.detail} ${x.try}`.toLowerCase().includes(q))matches.push({type:"ideas",page:"learn",title:x.title,detail:"فكرة بحثية",id:x.id});});
- (D.content_bank||[]).forEach(x=>{if(matches.length<35&&`${x["اسم الفكرة"]} ${x["الهوك (أول 3 ثواني)"]} ${x["النيش الرئيسي"]}`.toLowerCase().includes(q))matches.push({type:"bank",page:"tafra",title:x["اسم الفكرة"],detail:"بنك أفكار TAFRA",id:x["ID"]});});
  return matches.slice(0,30);
 }
 function showSearchResults(q){
@@ -915,7 +914,6 @@ function openCommand(){showSearchResults("");$("#commandPalette").classList.add(
 function bindEvents(){
   document.addEventListener("click",e=>{const c=e.target.closest(".copy-tool-output");if(c){const box=c.closest(".result-box");const clone=box.cloneNode(true);clone.querySelectorAll("button").forEach(b=>b.remove());copyText(clone.innerText.trim());}});
   $$(".nav-item[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
-  $$("[data-go]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.go)));
   $$('[data-tabs="learn"] .tab').forEach(b=>b.addEventListener("click",()=>{learnTab=b.dataset.tab;selectedBook=null;renderLearn();}));
   $$('[data-tabs="tafra"] .tab').forEach(b=>b.addEventListener("click",()=>{tafraTab=b.dataset.tab;sheetSearch="";bankSearch="";renderTafra();}));
   $$('[data-tabs="betafra"] .tab').forEach(b=>b.addEventListener("click",()=>{betafraTab=b.dataset.tab;renderBetafra();}));
@@ -1144,7 +1142,8 @@ function init(){
 
     // Start timer automatically
     setTimeout(() => {
-      startStudyTimer();
+      if (window.setStudyPreset) window.setStudyPreset(10);
+      if (window.startStudyTimer) window.startStudyTimer();
     }, 400);
   }
 
@@ -1219,7 +1218,7 @@ function init(){
     if (minElem) minElem.textContent = `${Number(s.studyMinutes)||0} ⏱️`;
     if (sprintsElem) sprintsElem.textContent = `${Number(s.completedSprints)||0} 🎯`;
     if (xpElem) xpElem.textContent = `${Number(s.xp)||0} XP`;
-    if (sosElem) sosElem.textContent = `${s.sosBeaten || 2} 🛡️`;
+    if (sosElem) sosElem.textContent = `${Number(s.sosCount)||0} 🛡️`;
 
     const modal = document.getElementById("shareCardModal");
     if (modal) {
