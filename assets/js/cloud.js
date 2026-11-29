@@ -182,6 +182,14 @@ async function reconcileInner() {
   const local = readLocal(), has = localHasData();
   const linked = meta.uid === currentUser.uid;
 
+  if (meta.uid && meta.uid !== currentUser.uid && has) {   // device holds ANOTHER account's data
+    backupLocal(); applyLocal({});
+    writeMeta({ uid: currentUser.uid, lastCloudMs: 0, dirty: false });
+    if (cloud) { applyLocal(cloud.payload || {}); writeMeta({ lastCloudMs: Number(cloud.updatedMs || 0) }); }
+    setStatus("synced");
+    toast("تم تبديل الحساب. بيانات الحساب السابق اتشالت من الجهاز (محفوظ منها نسخة احتياطية) ☁️");
+    reloadOnce(); return;
+  }
   if (!cloud) {                       // nothing in the cloud yet
     if (has) { await push(true); toast("تم ربط حسابك وحفظ تقدمك ☁️"); } else { writeMeta({ uid: currentUser.uid, lastCloudMs: 0, dirty: false }); setStatus("synced"); }
     return;
@@ -250,7 +258,7 @@ async function signIn() {
 }
 async function signOutUser() {
   try { if (auth) await sdk.signOut(auth); } catch {}
-  ls.del(HINT_KEY); writeMeta({ uid: null, dirty: false });
+  ls.del(HINT_KEY); // keep meta.uid: it records WHICH account the data on this device belongs to
   updateAuthUI(null); setStatus("local"); feedback("");
   toast("تم تسجيل الخروج. بياناتك لسه على هذا الجهاز — امسحها من الإعدادات لو الجهاز مش بتاعك.");
 }
