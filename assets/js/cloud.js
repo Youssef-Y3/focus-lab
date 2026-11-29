@@ -13,11 +13,12 @@ const configured = !placeholder(cfg.apiKey) && !placeholder(cfg.projectId) && !p
 
 const SDK = "10.12.2";
 const SDK_BASE = `https://www.gstatic.com/firebasejs/${SDK}/`;
-const SYNC_KEYS = ["focus_tafra_os_v1", "focus_student_data_v1", "focus_workflow_v2"]; // theme stays per-device
+const SYNC_KEYS = ["focus_tafra_os_v1", "focus_student_data_v1"]; // theme + workflow stay per-device
 const META_KEY = "focus_cloud_meta_v2";      // { uid, lastCloudMs, dirty }
 const HINT_KEY = "focus_cloud_hint";          // "1" => load SDK at startup to restore session
 const BACKUP_KEY = "focus_backup_pre_cloud";
 const MAX_BYTES = 900 * 1024;                 // Firestore doc limit is 1 MiB
+let rev = 0;                                  // bumps on every local edit; protects edits made during a push
 
 const $ = (s, r = document) => r.querySelector(s);
 const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -136,6 +137,8 @@ const stateRef = (uid) => sdk.doc(db, "users", uid, "state", "data");
 /* ---------- sync ---------- */
 function buildDoc(payload, ms) { return { schema: 2, updatedMs: ms, updatedAt: new Date(ms).toISOString(), deviceId, payload }; }
 
+let reconciling = false;
+
 async function push(force = false) {
   if (!currentUser || !configured || pushing) return;
   const meta = readMeta();
@@ -144,7 +147,7 @@ async function push(force = false) {
   const payload = readLocal();
   const size = new Blob([JSON.stringify(payload)]).size;
   if (size > MAX_BYTES) { setStatus("error"); notice("بياناتك كبيرة جدًا للحفظ السحابي. صدّر نسخة احتياطية وقلّل الملاحظات الطويلة.", [["الإعدادات", () => window.openPage && window.openPage("settings")]]); return; }
-  pushing = true; setStatus("syncing");
+  pushing = true; const myRev = rev; setStatus("syncing");
   try {
     const ref = stateRef(currentUser.uid);
     const ms = Date.now();
@@ -155,9 +158,17 @@ async function push(force = false) {
       if (snap.exists() && Number(snap.data().updatedMs || 0) > known && snap.data().deviceId !== deviceId) { conflict = true; return; }
       tx.set(ref, buildDoc(payload, ms));
     });
-    if (conflict) { pushing = false; await reconcile(); return; }
-    writeMeta({ uid: currentUser.uid, lastCloudMs: ms, dirty: false });
+    if (conflict) {
+      pushing = false;
+      if (reconciling) {
+        setStatus("conflict");
+        notice("في نسخة أحدث على حسابك من جهاز آخر.", [["راجع", () => { reconciling = false; reconcile(); }]]);
+      } else { await reconcile(); }
+      return;
+    }
+    writeMeta({ uid: currentUser.uid, lastCloudMs: ms, dirty: rev !== myRev });
     setStatus("synced");
+    if (rev !== myRev) schedulePush();
   } catch (e) {
     console.warn("[cloud] push failed", e && e.code || e);
     writeMeta({ dirty: true });
@@ -166,7 +177,6 @@ async function push(force = false) {
 }
 function schedulePush() { clearTimeout(pushTimer); pushTimer = setTimeout(() => push(), 1500); }
 
-let reconciling = false;
 async function reconcile() {
   if (!currentUser || !configured || reconciling) return;
   reconciling = true;
@@ -280,7 +290,7 @@ async function deleteAccount() {
       catch (e2) { feedback("تعذّر الحذف. سجّل خروج ودخول من جديد وجرّب تاني."); return; }
     } else { feedback("تعذّر الحذف. جرّب تاني."); return; }
   }
-  ls.del(HINT_KEY); writeMeta({ uid: null, dirty: false }); updateAuthUI(null); setStatus("local");
+  ls.del(HINT_KEY); ls.del(BACKUP_KEY); writeMeta({ uid: null, dirty: false }); updateAuthUI(null); setStatus("local");
   toast("تم حذف حسابك وبياناتك السحابية.");
 }
 
@@ -300,7 +310,7 @@ function attachAuthListener() {
 const proto = Storage.prototype, origSet = proto.setItem, origDel = proto.removeItem;
 function markDirty(key) {
   if (applying || !currentUser || !SYNC_KEYS.includes(key)) return;
-  writeMetaRaw(); schedulePush();
+  rev++; writeMetaRaw(); schedulePush();
 }
 function writeMetaRaw() { const m = JSON.parse(origGet(META_KEY) || "{}"); m.dirty = true; origSet.call(localStorage, META_KEY, JSON.stringify(m)); }
 const origGet = (k) => { try { return Storage.prototype.getItem.call(localStorage, k); } catch { return null; } };
